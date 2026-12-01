@@ -7,9 +7,6 @@ export const RELEASE_SCHEDULE: Partial<Record<USState, string>> = {
   Colorado: "2026-11-05",
   Massachusetts: "2026-11-15",
   Virginia: "2026-11-25",
-  Tennessee: "2026-12-05",
-  Wisconsin: "2026-12-15",
-  "New Jersey": "2026-12-25",
 };
 
 export function isStateReleased(state: USState, now: Date = new Date()): boolean {

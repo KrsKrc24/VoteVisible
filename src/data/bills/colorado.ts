@@ -128,7 +128,6 @@ export const coloradoBills: Bill[] = [
     topics: ["drug-pricing", "consumer-protection"],
     sources: [
       { title: "HB25-1094 Pharmacy Benefit Manager Practices (Colorado General Assembly)", url: "https://leg.colorado.gov/bills/hb25-1094" },
-      { title: "Gov. Polis Signs Legislation to Save Coloradans Money on Prescription Drug Costs (Colorado HCPF)", url: "https://hcpf.colorado.gov/legislation-save-coloradans-money-on-prescription-drug-costs" },
     ],
     summaryReviewedOn: "2026-10-26",
   },
@@ -373,7 +372,6 @@ export const coloradoBills: Bill[] = [
     topics: ["drug-pricing", "hospital-oversight"],
     sources: [
       { title: "SB25-071 Prohibit Restrictions on 340B Drugs (Colorado General Assembly)", url: "https://leg.colorado.gov/bills/sb25-071" },
-      { title: "Gov. Polis Signs Legislation to Save Coloradans Money on Prescription Drug Costs (Colorado HCPF)", url: "https://hcpf.colorado.gov/legislation-save-coloradans-money-on-prescription-drug-costs" },
     ],
     summaryReviewedOn: "2026-10-26",
   },

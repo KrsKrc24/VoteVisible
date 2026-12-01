@@ -40,7 +40,9 @@ export default function IssueFinder({
       ),
     [bills, state, topic],
   );
-  const href = `/bills?topic=${topic}${state ? `&state=${encodeURIComponent(state)}` : ""}`;
+  // With no match in the chosen state, point to the topic across all states
+  // instead of an empty results page.
+  const href = `/bills?topic=${topic}${state && matches.length ? `&state=${encodeURIComponent(state)}` : ""}`;
   return (
     <div
       className="notranslate issue-finder border-t-2 border-blue-700 bg-transparent pt-7"
@@ -129,7 +131,9 @@ export default function IssueFinder({
             href={href}
             className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-blue-700"
           >
-            See all matching bills
+            {matches.length
+              ? "See all matching bills"
+              : `See ${TOPIC_META[topic].label} bills in all states`}
           </Link>
         </div>
       </div>

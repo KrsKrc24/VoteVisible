@@ -213,12 +213,21 @@ export default async function TakeActionPage() {
           your representative’s contact form.
         </p>
         <MessageBuilder
-          bills={getReleasedBills().map(({ id, billNumber, state, title }) => ({
-            id,
-            billNumber,
-            state,
-            title,
-          }))}
+          bills={getReleasedBills()
+            .map(({ id, billNumber, state, title }) => ({
+              id,
+              billNumber,
+              state,
+              title,
+            }))
+            // Group the long list by state, then bill number, so people can find theirs.
+            .sort(
+              (a, b) =>
+                a.state.localeCompare(b.state, "en") ||
+                a.billNumber.localeCompare(b.billNumber, "en", {
+                  numeric: true,
+                }),
+            )}
         />
       </div>
 

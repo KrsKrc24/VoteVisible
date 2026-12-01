@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import {
   Bill,
   BillStatus,
@@ -152,6 +152,12 @@ export default function BillsExplorer({
     results.map((bill) => bill.id),
   ]);
   const [pagination, setPagination] = useState({ key: resultsKey, page: 1 });
+  const resultsTop = useRef<HTMLParagraphElement>(null);
+  function goToPage(next: number) {
+    setPagination({ key: resultsKey, page: next });
+    // The page buttons sit below the list; bring the new page's first result into view.
+    resultsTop.current?.scrollIntoView({ block: "start" });
+  }
   const pageCount = Math.max(1, Math.ceil(results.length / PAGE_SIZE));
   const page =
     pagination.key === resultsKey ? Math.min(pagination.page, pageCount) : 1;
@@ -317,7 +323,8 @@ export default function BillsExplorer({
       </section>
 
       <p
-        className="mt-5 text-sm text-slate-600"
+        ref={resultsTop}
+        className="mt-5 scroll-mt-24 text-sm text-slate-600"
         role="status"
         aria-live="polite"
         aria-atomic="true"
@@ -379,7 +386,7 @@ export default function BillsExplorer({
           <button
             type="button"
             disabled={page === 1}
-            onClick={() => setPagination({ key: resultsKey, page: page - 1 })}
+            onClick={() => goToPage(page - 1)}
             className={buttonClass}
           >
             Previous
@@ -391,7 +398,7 @@ export default function BillsExplorer({
           <button
             type="button"
             disabled={page === pageCount}
-            onClick={() => setPagination({ key: resultsKey, page: page + 1 })}
+            onClick={() => goToPage(page + 1)}
             className={buttonClass}
           >
             Next

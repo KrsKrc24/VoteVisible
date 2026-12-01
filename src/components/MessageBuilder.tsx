@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { copyText } from "@/lib/copy-text";
 
 type BillOption = {
   id: string;
@@ -23,11 +24,10 @@ export default function MessageBuilder({ bills }: { bills: BillOption[] }) {
   const control =
     "mt-2 w-full min-w-0 rounded-none border border-slate-200 bg-paper px-3 py-3 text-sm";
   async function copy() {
-    try {
-      await navigator.clipboard.writeText(message);
+    if (await copyText(message)) {
       setCopied(true);
       setError("");
-    } catch {
+    } else {
       setError(
         "Copy is unavailable in this browser. Select the preview text and copy it manually.",
       );

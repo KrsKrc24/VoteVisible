@@ -563,7 +563,7 @@ export const virginiaBills: Bill[] = [
     statusLabel: "Signed into law",
     topics: ["workforce", "emergency-care", "patient-rights-privacy"],
     sources: [
-      { title: "HB2088 (TrackBill)", url: "https://trackbill.com/bill/virginia-house-bill-2088-va-forensic-nursing-advisory-council-established/2587461/" },
+      { title: "HB2088 - 2025 Regular Session (Virginia LIS)", url: "https://lis.virginia.gov/bill-details/20251/HB2088" },
       { title: "SB1041 - 2025 Regular Session (Virginia LIS)", url: "https://lis.virginia.gov/bill-details/20251/SB1041/text/SB1041" },
     ],
     summaryReviewedOn: "2026-10-26",

@@ -1,14 +1,14 @@
 "use client";
 import { useState } from "react";
+import { copyText } from "@/lib/copy-text";
 export default function ShareBillButton() {
   const [copied, setCopied] = useState(false);
   const [error, setError] = useState("");
   async function share() {
-    try {
-      await navigator.clipboard.writeText(window.location.href);
+    if (await copyText(window.location.href)) {
       setCopied(true);
       setError("");
-    } catch {
+    } else {
       setError("Copy the link from your browser’s address bar.");
     }
   }

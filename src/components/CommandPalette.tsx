@@ -33,8 +33,13 @@ export default function CommandPalette() {
     setLoadError(false);
     // Keep the dataset out of the navbar's eager imports; reuse it after loading.
     dataRequest.current = import("@/data/bills")
-      .then(({ allBills, filterBills }) => {
-        setBillData({ allBills, filterBills });
+      .then(({ allBills, filterBills, isStateReleased }) => {
+        // Match the rest of the site: bills from states that are not yet
+        // released stay out of search, since their pages are not public.
+        setBillData({
+          allBills: allBills.filter((bill) => isStateReleased(bill.state)),
+          filterBills,
+        });
       })
       .catch(() => {
         dataRequest.current = null;

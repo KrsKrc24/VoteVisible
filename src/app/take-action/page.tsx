@@ -93,6 +93,36 @@ const STATE_RESOURCES = [
     legislature: "https://www.akleg.gov/",
     findDistrict: "https://www.elections.alaska.gov/",
   },
+  {
+    state: "Colorado",
+    legislature: "https://leg.colorado.gov/",
+    findDistrict: "https://leg.colorado.gov/find-my-legislator",
+  },
+  {
+    state: "Massachusetts",
+    legislature: "https://malegislature.gov/",
+    findDistrict: "https://malegislature.gov/Search/FindMyLegislator",
+  },
+  {
+    state: "Virginia",
+    legislature: "https://vga.virginia.gov/",
+    findDistrict: "https://whosmy.vga.virginia.gov/",
+  },
+  {
+    state: "Tennessee",
+    legislature: "https://www.capitol.tn.gov/",
+    findDistrict: "https://wapp.capitol.tn.gov/apps/fml/search",
+  },
+  {
+    state: "Wisconsin",
+    legislature: "https://legis.wisconsin.gov/",
+    findDistrict: "https://maps.legis.wisconsin.gov/",
+  },
+  {
+    state: "New Jersey",
+    legislature: "https://www.njleg.state.nj.us/",
+    findDistrict: "https://www.njleg.state.nj.us/districts",
+  },
 ];
 
 export default async function TakeActionPage() {

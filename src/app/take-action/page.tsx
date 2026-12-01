@@ -81,12 +81,12 @@ const STATE_RESOURCES = [
   {
     state: "Ohio",
     legislature: "https://www.legislature.ohio.gov/",
-    findDistrict: "https://www.legislature.ohio.gov/legislators/find-my-legislators",
+    findDistrict: "https://www.legislature.ohio.gov/members/district-maps",
   },
   {
     state: "Michigan",
     legislature: "https://www.legislature.mi.gov/",
-    findDistrict: "https://www.senate.michigan.gov/fysl/findyourlegislator.html",
+    findDistrict: "https://www.house.mi.gov/#findARepresentativeForm",
   },
   {
     state: "Alaska",
@@ -155,7 +155,9 @@ export default async function TakeActionPage() {
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
           {STATE_RESOURCES.filter((resource) =>
             isStateReleased(resource.state as USState),
-          ).map((resource) => (
+          )
+            .sort((a, b) => a.state.localeCompare(b.state))
+            .map((resource) => (
             <div
               key={resource.state}
               className="rounded-none border border-slate-200 bg-paper p-5"

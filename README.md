@@ -15,7 +15,7 @@ Open http://localhost:3000. For a production build, run `npm run build`, then `n
 
 ## Features
 
-- 487 bill summaries across 12 states and 18 topic categories, with counts derived from the dataset.
+- 742 bill summaries across 21 states and 18 topic categories (as of December 2026). The site derives its counts from the dataset, and `src/data/bills/releaseSchedule.ts` can hold a new state back until a set date.
 - Search by bill number, title, summary, topic, or state; combined filters, sorting, pagination, and shareable filter URLs.
 - Personal issue finder and keyboard-accessible state atlas with per-state counts.
 - Saved bills stored on your device, without an account.

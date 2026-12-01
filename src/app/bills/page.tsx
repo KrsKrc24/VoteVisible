@@ -12,7 +12,7 @@ export const instant = false;
 export const metadata = {
   title: "Bills Explorer | VoteVisible",
   description:
-    "Search and filter healthcare legislation across Washington, Oregon, California, Texas, New York, Pennsylvania, Florida, Illinois, Nevada, Arizona, Georgia, and North Carolina.",
+    "Search and filter plain-language summaries of state healthcare bills by state, topic, and status.",
 };
 
 async function BillsExplorerWithTopic({

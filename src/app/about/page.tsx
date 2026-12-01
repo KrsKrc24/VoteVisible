@@ -1,3 +1,16 @@
+import { billsByState, isStateReleased, USState } from "@/data/bills";
+
+// Read once at build time, like the bill pages: a newly released state
+// appears here on the next deploy.
+const OTHER_STATES = new Intl.ListFormat("en", {
+  style: "long",
+  type: "conjunction",
+}).format(
+  (Object.keys(billsByState) as USState[])
+    .filter((state) => state !== "Washington" && isStateReleased(state))
+    .sort((a, b) => a.localeCompare(b)),
+);
+
 export const metadata = {
   title: "About | VoteVisible",
   description:
@@ -50,9 +63,7 @@ export default function AboutPage() {
         <p className="mt-2 text-sm leading-6 text-slate-600">
           VoteVisible started as a local project tracking Washington State
           budget and healthcare decisions, and has since expanded to cover
-          healthcare legislation in Oregon, California, Texas, New York,
-          Pennsylvania, Florida, Illinois, Nevada, Arizona, Georgia, and North
-          Carolina.
+          healthcare legislation in {OTHER_STATES}.
         </p>
       </div>
 
